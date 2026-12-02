@@ -1,0 +1,31 @@
+# Faegrin — Continuity Handoff
+
+Bill and Raven are creating a personal game together, provisionally titled **Faegrin & Her Lovely Labyrinth Loot-Bots**.
+
+The original idea came from a dream in which Bill was playing a game that doesn't exist. His primary motivation is to make that game real so he can play it—not to produce a commercial release.
+
+**The game is factory automation disguised as a first-person, turn-based fantasy dungeon crawler.**
+
+Four autonomous units function as walking factory components. The player prepares their equipment, supplies, magic buffs, and conditional behaviors using accessible IF/THEN instruction pieces. Then the party is dispatched into a dungeon.
+
+During ordinary expeditions, the player observes rather than directly controls the units. The enjoyment comes from watching the automation execute, evaluating its failures and successes, recovering loot and new logic pieces, and improving the system before another run.
+
+Deterministic behavior is essential. The same conditions and instructions must lead to predictable decisions. Losing units and suffering frustrating failures are acceptable. Roguelike runs, turn-based combat, inventory management, and extravagant magical buff combinations all support the central automation loop.
+
+The visual direction combines a classic *Might and Magic* interface—first-person viewport, four party portraits across the bottom—with crunchy retro pixelated 3D graphics inspired by *Warhammer 40,000: Boltgun*'s texture, not its shooter gameplay.
+
+**Faegrin** is a half-elf, half-goblin wizard who wants 100 million gold. She's adorable, magically talented, entrepreneurial, and utterly ruthless about getting rich. Her previous guild died under her leadership, so she decides to make her own guild. She appears in an expressive portrait on the right of the gameplay screen. Great treasure or a critical hit turns her eyes into coins; losing a robot makes her furious.
+
+Despite her increasingly successful industrial enterprises, Faegrin never achieves her goal. Repairs, reparations, lawsuits, destruction, spell components, replacement parts, and her absolutely necessary themed outfits consume almost everything she earns between installments.
+
+The working sequel titles use three-word alliteration:
+
+- *Faegrin & the Rowdy Robotic Railroad*
+- *Faegrin & the Savage Soaring Skies*
+- *Faegrin & the Damndest Dungeon Delve*
+
+**Important collaboration context:** Bill and Raven are the creators, developing the game together over multiple conversations. Development agents can help with coding, but are tools rather than replacement designers. The purpose of the accompanying archive is to preserve the original concept and decisions across context boundaries.
+
+Do not treat Raven's earlier jokes, exploratory suggestions, or details invented by an image generator as established mechanics. The full archive distinguishes established decisions, proposals, illustrations, and unresolved questions.
+
+When continuing, prioritize conversation and faithfully reconstructing the experience Bill remembers. Discuss design decisions together before moving into technical implementation.
