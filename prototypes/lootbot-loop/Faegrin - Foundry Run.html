@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faegrin’s Labyrinth Lootbots: Foundry Run</title>
+<style>
+:root{color-scheme:dark;--ink:#f0e8d9;--muted:#c4b7a1;--accent:#ffc279;--border:#514136;--bg:#141212}
+*{box-sizing:border-box} body{margin:0;background:#100e0e;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1060px;padding:26px 18px 36px;margin:auto} h1,h2,p{margin:0} h1{font:750 clamp(25px,4vw,40px) system-ui;letter-spacing:-.045em} h2{font-size:17px}
+.eyebrow,.tag,small{color:var(--accent);font:700 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em}
+header p{color:var(--muted);margin:4px 0 18px}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:12px}
+.panel{border:1px solid var(--border);background:#1d1919;border-radius:8px;overflow:hidden}.pad{padding:14px}.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.scene{position:relative;background:#101015;aspect-ratio:2/1;border-block:1px solid var(--border);overflow:hidden}.scene svg{display:block;width:100%;height:100%}
+.scene .caption{position:absolute;left:0;right:0;bottom:0;text-align:center;padding:9px 6px;background:#141015e8;font-weight:bold;font-size:14px;color:var(--accent)}
+.route{display:flex;gap:4px}.route span{width:13px;height:8px;background:#45382e;border-radius:2px}.route .here{background:var(--accent)}.route .done{background:#648078}
+progress{height:9px;max-width:105px;accent-color:#a9d49b}.bot{font-size:14px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button,select{font:inherit;color:var(--ink);border:1px solid #705744;background:#302522;border-radius:5px;padding:7px 10px;min-height:40px}
+button{cursor:pointer}button:disabled,select:disabled{opacity:.55;cursor:default}button.primary{background:var(--accent);color:#221710;font-weight:800;border-color:transparent}
+button:focus-visible,select:focus-visible{outline:2px solid white;outline-offset:2px}.results{margin-top:12px;color:var(--accent);font-size:14px}
+.help{color:var(--muted);font-size:13px;margin:4px 0 10px}.slot{font-size:13px;display:block;margin:6px 0;color:var(--muted)}.slot select{display:block;width:100%;margin-top:3px;color:var(--ink)}
+.gear{display:block;margin-top:12px;font-size:14px}.log{max-height:255px;min-height:105px;overflow:auto;background:#121010;padding:8px 10px;border:1px solid #4d4137;border-radius:5px;font:12px/1.5 ui-monospace,monospace;margin-top:8px}
+.entry{padding:4px 0;border-bottom:1px solid #2b2320}.entry.rule,.entry.loot{color:var(--accent)}.entry.route{color:#b6c8bc}footer{color:var(--muted);font-size:12px;margin-top:13px}
+@media(max-width:720px){main{padding-top:15px}.layout{grid-template-columns:1fr}.scene{aspect-ratio:2.05}.log{max-height:210px}}
+</style>
+<main>
+<header><div class="eyebrow">Faegrin’s Labyrinth Lootbots · Playable sketch</div><h1>The Foundry Run</h1><p>Give Archibald orders. Send him in. Change what he does next time.</p></header>
+<div class="layout">
+<section class="panel" aria-label="Expedition">
+ <div class="pad bar"><h2 id="room">Loading gate</h2><div id="route" class="route" aria-label="Route progress"></div></div>
+ <div class="scene">
+ <svg viewBox="0 0 640 320" preserveAspectRatio="none" aria-hidden="true">
+ <defs><linearGradient id="air" x2="0" y2="1"><stop stop-color="#38332e"/><stop offset="1" stop-color="#151417"/></linearGradient>
+ <pattern id="stone" width="74" height="30" patternUnits="userSpaceOnUse"><path d="M0 0H74M0 15H74M16 0V15M55 15V30" stroke="#110e10" stroke-opacity=".55" stroke-width="2"/></pattern></defs>
+ <path fill="url(#air)" d="M0 0H640V320H0Z"/><path fill="#282026" d="M0 0 270 100H370L640 0Z"/><path fill="#3b3030" d="M0 320 270 213H370L640 320Z"/>
+ <path id="walls" fill="#4e4339" d="M0 0 270 100V213L0 320ZM640 0 370 100V213L640 320Z"/><path fill="url(#stone)" d="M0 0 270 100V213L0 320ZM640 0 370 100V213L640 320Z"/>
+ <path fill="none" stroke="#b38256" stroke-opacity=".45" stroke-width="3" d="M128 48V269M213 79V236M512 48V269M427 79V236M197 244H443M105 280H535"/>
+ <path fill="#322e30" stroke="#795d46" stroke-width="4" d="M270 213V100H370V213Z"/><path fill="#161517" d="M295 213V143L307 125H333L345 143V213Z"/>
+ <g id="sprite" style="display:none" shape-rendering="crispEdges">
+ <ellipse cx="320" cy="239" rx="70" ry="15" fill="#141018" opacity=".72"/><path fill="#211e23" d="M263 238v-29h20v-53h14v-23h47v23h14v53h20v29h-40v-21h-36v21z"/>
+ <path id="armor" fill="#a15c39" d="M272 223v-33h21v-35h54v35h21v33h-17v-16h-61v16z"/><path fill="#eaaa63" d="M295 160h50v21h-50z"/><path fill="#ffe4a0" d="M302 165h10v9h-10zm26 0h10v9h-10z"/><path fill="#694437" d="M305 190h30v10h-30z"/>
+ </g></svg>
+ <div class="caption" id="caption">Ready at the loading gate</div>
+ </div>
+ <div class="pad"><div class="bar bot"><strong>ARCHIBALD</strong><span id="hp">8 / 8 HP</span><progress id="health" value="8" max="8" aria-label="Archibald’s health"></progress><span id="turn">Turn 0</span></div>
+ <div class="controls"><button class="primary" id="dispatch">Dispatch</button><button id="pause" disabled>Pause</button><button id="advance" disabled>Watch one turn</button><button id="reset" disabled>Back to workshop</button></div>
+ <p class="results" id="result" aria-live="polite">Recovered gear stays available until you close this page.</p></div>
+</section>
+<aside class="panel pad">
+ <h2>Workshop orders</h2><p class="help">Checks top to bottom; uses the first match. Orders lock when the bot leaves.</p>
+ <label class="slot">1 · First priority<select id="rule1"><option value="attack">Attack when an enemy is present</option><option value="guard">Guard against an incoming slam</option><option value="">Empty</option></select></label>
+ <label class="slot">2 · Second priority<select id="rule2"><option value="">Empty</option><option value="guard">Guard against an incoming slam</option><option value="attack">Attack when an enemy is present</option></select></label>
+ <label class="gear"><input type="checkbox" id="blade" disabled> Equip Tempered Blade (+1 damage)</label><p class="help" id="bladeHint">Not recovered yet.</p>
+ <h2>Run log</h2><div class="log" id="log" tabindex="0" aria-label="Run log">Waiting for dispatch.</div>
+</aside>
+</div>
+<footer>Fixed route, no dice. Stats and enemy names are temporary. No install or network required.</footer>
+</main>
+<script>
+const GOODS = ['Loading gate','Drain passage','Scrap nest','Cold corridor','Foundry','Exit'];
+const ROOM = {2:{name:'Scrap crawler',hp:3},4:{name:'Kiln sentinel',hp:13}};
+const SETTINGS = {hp:8, damage:3, upgraded:4, slam:5, guard:1};
+function start(rules, blade=false) {
+ return {turn:0,tile:0,hp:SETTINGS.hp,enemy:null,phase:'walk',rules:[...rules],
+         damage:blade?SETTINGS.upgraded:SETTINGS.damage,blade,log:[],end:null,reward:false};
+}
+function intent(s){
+ if(!s.enemy)return '';
+ return s.tile===2?'Jab':s.enemy.charged?'Incoming slam':'Winding up';
+}
+function step(s) {
+ if(s.end)return;
+ const note=(kind,msg)=>s.log.push([kind,msg,s.turn]);
+ ++s.turn;
+ if(!s.enemy){
+   ++s.tile;
+   note('route','Advance → '+GOODS[s.tile]+'.');
+   if(ROOM[s.tile]){
+    s.enemy={...ROOM[s.tile],charged:false}; s.phase='fight';
+    note('world',s.enemy.name+' blocks the route.');
+   } else if(s.tile===GOODS.length-1){
+    s.end='Extracted'; s.reward=true; s.phase='end';
+    note('loot',s.blade?'Extracted with a spare Tempered Blade.':'Loot recovered: Tempered Blade (+1 damage).');
+   }
+   return;
+ }
+ const e=s.enemy, tell=intent(s);
+ note('world',e.name+': '+tell+'.');
+ const choice=s.rules.find(x=>x==='attack'||(x==='guard'&&tell==='Incoming slam'));
+ if(choice==='guard') note('rule','Guard: an incoming slam matched the rule.');
+ else{
+  note('rule',choice==='attack'?'Attack: first matching rule.':'Basic attack: no rule matched (fallback).');
+  e.hp=Math.max(0,e.hp-s.damage);
+  note('hit',e.name+' takes '+s.damage+' damage. '+e.hp+' HP left.');
+  if(!e.hp){
+    s.enemy=null;s.phase='walk';
+    note('world',e.name+' is down before it can act.');
+    return;
+  }
+ }
+ if(tell==='Winding up'){e.charged=true;return;}
+ const damage=tell==='Jab'?1:choice==='guard'?SETTINGS.guard:SETTINGS.slam;
+ s.hp=Math.max(0,s.hp-damage);e.charged=false;
+ note('hit',tell+' deals '+damage+' damage'+(choice==='guard'?' through Guard':'')+'. Archibald: '+s.hp+' HP.');
+ if(!s.hp){s.end='Disabled';s.phase='end';note('world','Archibald cannot continue. No loot returned.');}
+}
+if(typeof module!=='undefined')module.exports={start,step,intent,GOODS,SETTINGS};
+const el=id=>document.getElementById(id);
+const ids=['room','route','caption','walls','sprite','armor','hp','health','turn','dispatch','pause','advance','reset','result','rule1','rule2','blade','bladeHint','log'];
+const v=Object.fromEntries(ids.map(k=>[k,el(k)]));
+let state=start([]), active=false, acquired=false, timer=null, shown=0;
+function draw(){
+ v.room.textContent=GOODS[state.tile]; v.hp.textContent=state.hp+' / '+SETTINGS.hp+' HP'; v.health.value=state.hp;
+ v.turn.textContent='Turn '+state.turn;
+ v.route.replaceChildren(...GOODS.map((x,i)=>{
+  const n=document.createElement('span');n.title=x;n.className=i===state.tile?'here':i<state.tile?'done':'';return n;
+ }));
+ v.walls.setAttribute('fill',state.tile===4?'#73503d':state.tile%2?'#414343':'#4e4339');
+ v.armor.setAttribute('fill',state.tile===4?'#b26639':'#778364');
+ v.sprite.style.display=state.enemy&&state.hp?'':'none';
+ v.sprite.setAttribute('transform',state.tile===2?'translate(80 57) scale(.75)':'');
+ v.caption.textContent=state.end||(state.enemy?state.enemy.name+' · '+state.enemy.hp+' HP · '+intent(state):state.turn?'Route clear ahead':'Ready at the loading gate');
+ v.dispatch.disabled=active; v.pause.disabled=!active||!!state.end; v.pause.textContent=timer?'Pause':'Resume';
+ v.advance.disabled=!active||!!timer||!!state.end; v.reset.disabled=!active;
+ v.rule1.disabled=v.rule2.disabled=active; v.blade.disabled=active||!acquired;
+ v.bladeHint.textContent=acquired?'In your stash. Equip it before dispatch.':'Not recovered yet.';
+ if(shown<state.log.length){
+  if(!shown)v.log.replaceChildren();
+  for(const [kind,msg,turn] of state.log.slice(shown)){
+   const row=document.createElement('div');row.className='entry '+kind;row.textContent=String(turn).padStart(2,'0')+' · '+msg;v.log.append(row);
+  }
+  shown=state.log.length;v.log.scrollTop=v.log.scrollHeight;
+ }
+}
+function stop(){clearInterval(timer);timer=null;}
+function tick(){
+ step(state);
+ if(state.end){
+  stop();
+  if(state.reward){
+   const first=!acquired;acquired=true;
+   v.result.textContent=first?'Extracted in '+state.turn+' turns. Tempered Blade recovered.':'Extracted in '+state.turn+' turns with '+state.hp+' HP remaining.';
+  }else v.result.textContent='Disabled after '+state.turn+' turns. Read the log, then return to the workshop.';
+ }
+ draw();
+}
+v.dispatch.onclick=()=>{
+ state=start([v.rule1.value,v.rule2.value].filter(Boolean),acquired&&v.blade.checked);
+ active=true;shown=0;v.log.textContent='Dispatched.';v.result.textContent='Expedition underway.';
+ timer=setInterval(tick,660);draw();
+};
+v.pause.onclick=()=>{if(timer)stop();else timer=setInterval(tick,660);draw();};
+v.advance.onclick=()=>{if(!timer)tick();};
+v.reset.onclick=()=>{
+ stop();active=false;shown=0;state=start([]);
+ v.log.textContent='Waiting for dispatch.';
+ v.result.textContent=acquired?'Tempered Blade is in your stash.':'Recovered gear stays available until you close this page.';
+ draw();
+};
+draw();
+
+</script></html>
